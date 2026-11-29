@@ -491,3 +491,186 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
     margin:0!important;
   }
 }
+
+
+/* MOBILE FIX — do not depend on data-device-layout (not set by the app).
+   Force the spectrum and lyrics into separate normal-flow blocks. */
+@media screen and (max-width: 760px) {
+  #npFull.audioauditor-player .np-full-inner {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:22px!important;
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:0 auto!important;
+    padding:58px 16px 24px!important;
+    box-sizing:border-box!important;
+  }
+  #npFull.audioauditor-player .np-artwork-wrap,
+  #npFull.audioauditor-player .np-lyrics-panel,
+  #npFull.audioauditor-player .np-full-dock {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    position:relative!important;
+    inset:auto!important;
+    float:none!important;
+    transform:none!important;
+    clear:both!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+  }
+  #npFull.audioauditor-player .np-artwork-wrap {
+    align-items:center!important;
+    gap:10px!important;
+  }
+  #npFull.audioauditor-player .np-live-spectrum {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    align-self:stretch!important;
+    align-items:stretch!important;
+    gap:12px!important;
+    position:relative!important;
+    inset:auto!important;
+    transform:none!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    height:auto!important;
+    margin:12px 0 0!important;
+    padding:14px!important;
+    box-sizing:border-box!important;
+  }
+  #npFull.audioauditor-player .np-spectrum-heading {
+    display:flex!important;
+    flex:0 0 auto!important;
+    position:static!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    width:100%!important;
+  }
+  #npFull.audioauditor-player .np-spectrum-screen {
+    display:block!important;
+    position:relative!important;
+    flex:0 0 72px!important;
+    width:100%!important;
+    height:72px!important;
+    overflow:hidden!important;
+  }
+  #npFull.audioauditor-player #visualizerCanvas {
+    display:block!important;
+    position:static!important;
+    width:100%!important;
+    height:72px!important;
+    margin:0!important;
+  }
+  #npFull.audioauditor-player .np-spectrum-actions {
+    display:flex!important;
+    flex:0 0 auto!important;
+    position:static!important;
+    align-items:stretch!important;
+    justify-content:stretch!important;
+    width:100%!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    transform:none!important;
+  }
+  #npFull.audioauditor-player #visualizerBeatSyncBtn {
+    display:flex!important;
+    position:static!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:44px!important;
+    height:auto!important;
+    margin:0!important;
+    transform:none!important;
+    white-space:normal!important;
+  }
+  #npFull.audioauditor-player .np-lyrics-panel {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:14px!important;
+    position:relative!important;
+    z-index:2!important;
+  }
+  #npFull.audioauditor-player .np-lyrics-toolbar {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:12px!important;
+    position:static!important;
+    width:100%!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0 0 14px!important;
+    transform:none!important;
+  }
+  #npFull.audioauditor-player .np-lyrics-controls {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:10px!important;
+    position:static!important;
+    width:100%!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  #npFull.audioauditor-player .np-lyrics-offset-controls {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  #npFull.audioauditor-player #npLyricsBlack {
+    display:flex!important;
+    position:static!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-height:44px!important;
+    height:auto!important;
+    margin:0!important;
+    transform:none!important;
+    clear:both!important;
+  }
+  #npFull.audioauditor-player .np-lyrics-stage {
+    position:relative!important;
+    width:100%!important;
+    min-height:180px!important;
+    height:auto!important;
+    margin:0!important;
+    overflow:visible!important;
+  }
+  #npFull.audioauditor-player .np-full-dock {
+    position:relative!important;
+    z-index:3!important;
+    margin-top:4px!important;
+  }
+}
