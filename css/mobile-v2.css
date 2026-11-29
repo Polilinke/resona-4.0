@@ -882,3 +882,185 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
     background:rgba(8,22,30,.88)!important;
   }
 }
+
+
+/* PLAYER REBUILD v4 — independent artwork, spectrum, lyrics and transport panels.
+   The controls are separate DOM sections, not competing children of one grid. */
+@media screen and (max-width: 900px) {
+  #npFull.audioauditor-player {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  #npFull.audioauditor-player > .np-full-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    padding: 64px 14px 24px !important;
+    box-sizing: border-box !important;
+  }
+  #npFull.audioauditor-player > .np-full-inner > section {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    float: none !important;
+    clear: both !important;
+    transform: none !important;
+    grid-area: auto !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    border: 1px solid rgba(120,220,210,.2) !important;
+    border-radius: 18px !important;
+    background: rgba(8,20,29,.82) !important;
+  }
+  #npFull.audioauditor-player > .np-full-inner > .np-artwork-wrap {
+    align-items: center !important;
+    gap: 8px !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 0 8px !important;
+  }
+  #npFull.audioauditor-player .np-spectrum-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  #npFull.audioauditor-player .np-spectrum-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    position: static !important;
+  }
+  #npFull.audioauditor-player .np-spectrum-screen {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  #npFull.audioauditor-player #visualizerCanvas {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: 72px !important;
+    margin: 0 !important;
+  }
+  #npFull.audioauditor-player .np-spectrum-actions {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #npFull.audioauditor-player #visualizerBeatSyncBtn {
+    display: flex !important;
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    height: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    float: none !important;
+    white-space: normal !important;
+    justify-content: center !important;
+  }
+  #npFull.audioauditor-player > .np-full-inner > .np-lyrics-panel {
+    gap: 14px !important;
+  }
+  #npFull.audioauditor-player .np-lyrics-toolbar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 0 12px !important;
+    transform: none !important;
+    border-bottom: 1px solid rgba(120,220,210,.18) !important;
+  }
+  #npFull.audioauditor-player .np-lyrics-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  #npFull.audioauditor-player .np-lyrics-offset-controls {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #npFull.audioauditor-player .np-lyrics-offset-controls button {
+    min-width: 0 !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+  }
+  #npFull.audioauditor-player #npLyricsBlack {
+    display: flex !important;
+    position: static !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    height: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    float: none !important;
+    clear: both !important;
+  }
+  #npFull.audioauditor-player .np-lyrics-stage {
+    display: flex !important;
+    position: relative !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 180px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px 0 !important;
+    box-sizing: border-box !important;
+  }
+  #npFull.audioauditor-player > .np-full-inner > .np-full-dock {
+    gap: 12px !important;
+  }
+}
