@@ -1209,3 +1209,70 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
     color:var(--mobile-ink)!important;
   }
 }
+
+
+/* Mobile V2 cleanup: one brand mark and one home-shelf renderer only. */
+@media (max-width:760px) {
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .mobile-home-top {
+    display:none!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #homeShelves {
+    display:none!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #mobileHomeShelves {
+    display:block!important;
+  }
+}
+
+/* V2 theme surfaces: override legacy fixed dark fills with the active palette. */
+@media (max-width:760px) {
+  html[data-device-layout="mobile"][data-mobile-ui="v2"][data-theme="light"] {
+    color-scheme:light;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"][data-theme="dark"] {
+    color-scheme:dark;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .sidebar,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .player,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .topbar,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .search-wrap,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .search-provider-row,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .search-filter-bar,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .library-subtabs,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .together-subtabs,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .mobile-shelf,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .mobile-home-shelf,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .track,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .playlist-card,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .feature-card,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .rooms-panel,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .discovery-shell,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .discovery-feature,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .modal-card,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .account-drawer,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .settings-panel,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .customize-panel,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull .np-spectrum-panel,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull .np-lyrics-panel,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull .np-full-dock {
+    background:var(--mobile-card)!important;
+    color:var(--mobile-ink)!important;
+    border-color:var(--mobile-line)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .content,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .view,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull {
+    background:var(--mobile-page)!important;
+    color:var(--mobile-ink)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .sidebar .nav-btn,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .player *,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .track *,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .playlist-card *,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .feature-card *,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .rooms-panel *,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .discovery-shell *,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .discovery-feature * {
+    color:inherit;
+  }
+}
