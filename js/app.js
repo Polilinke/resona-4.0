@@ -68,6 +68,7 @@
     const nowPlaying = $('npFull');
     if (nowPlaying) nowPlaying.classList.toggle('lyrics-glass', !!s.npGlass);
     updateAlbumBg();
+    syncThemeToggle();
   }
   function saveThemeStudioFromControls() {
     const patch = {
@@ -112,10 +113,23 @@
     Background.setArt(s.albumBg ? url : '');
   }
 
+  function syncThemeToggle() {
+    const light = document.documentElement.dataset.theme === 'light';
+    const button = $('themeToggle');
+    if (!button) return;
+    button.textContent = light ? '☀ Light' : '☾ Dark';
+    button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    button.setAttribute('aria-pressed', String(light));
+    button.title = light ? 'Light mode is active' : 'Dark mode is active';
+  }
   $('themeToggle').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    Store.saveSettings({ theme: next });
+    Store.saveSettings({ theme: next, mobileTheme: next });
     applySettings();
+    syncThemeToggle();
+    document.querySelectorAll('[data-mobile-theme-choice]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.mobileThemeChoice === next));
+    });
   });
 
 
