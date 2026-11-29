@@ -4855,3 +4855,37 @@ html[data-device-layout="mobile"] .mobile-songs-shelf .track > img {
   }
   .controls-top #themeToggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
+
+
+/* Pin the colour-mode switch to the far-right end of the mobile header. */
+@media (max-width: 760px) {
+  html[data-device-layout="mobile"] .topbar {
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+    padding-right:12px!important;
+  }
+  html[data-device-layout="mobile"] .topbar > .brand {
+    flex:1 1 auto!important;
+    min-width:0!important;
+  }
+  html[data-device-layout="mobile"] .topbar > .controls-top {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:6px!important;
+    margin-left:auto!important;
+  }
+  html[data-device-layout="mobile"] .topbar #themeToggle {
+    order:99!important;
+    flex:0 0 auto!important;
+    margin-left:2px!important;
+  }
+  html[data-device-layout="mobile"] .topbar #settingsBtn { order:1!important; }
+  html[data-device-layout="mobile"] .topbar #accountBtn { order:2!important; }
+  html[data-device-layout="mobile"] .topbar #themeToggle { order:3!important; }
+}
