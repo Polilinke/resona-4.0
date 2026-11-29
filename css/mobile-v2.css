@@ -194,3 +194,55 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
     z-index:100!important;
   }
 }
+
+
+/* Mobile Now Playing overlap fix.
+   Keep the transport dock in normal document flow so it never sits on top
+   of the lyrics panel; let the expanded player scroll as one continuous page. */
+@media (max-width:760px) {
+  html[data-device-layout="mobile"] #npFull.audioauditor-player {
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding-bottom:calc(18px + env(safe-area-inset-bottom, 0px))!important;
+    overscroll-behavior:contain;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-full-inner {
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    grid-template-rows:auto auto auto!important;
+    align-content:start!important;
+    gap:14px!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-lyrics-panel {
+    min-height:190px!important;
+    height:auto!important;
+    overflow:visible!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-lyrics-stage {
+    min-height:150px!important;
+    height:auto!important;
+    overflow:visible!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-lyrics-center {
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-lyrics {
+    max-height:38vh!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-full-dock {
+    position:relative!important;
+    inset:auto!important;
+    bottom:auto!important;
+    align-self:stretch;
+    margin-top:4px!important;
+    min-height:92px!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    z-index:1;
+  }
+}
