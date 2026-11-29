@@ -261,10 +261,16 @@ const NowPlaying = (() => {
     $('npClose').addEventListener('click', close);
     $('npLyricPrev').addEventListener('click', () => moveLyric(-1));
     $('npLyricNext').addEventListener('click', () => moveLyric(1));
-    $('npLyricsBlack').addEventListener('click', () => {
+    const blackLyricsButton = $('npLyricsBlack');
+    const syncBlackLyricsButton = (enabled) => {
+      blackLyricsButton.textContent = enabled ? 'A  Black lyrics · ON' : 'A  Black lyrics · OFF';
+      blackLyricsButton.setAttribute('aria-pressed', String(enabled));
+      blackLyricsButton.classList.toggle('active', enabled);
+    };
+    syncBlackLyricsButton($('npFull').classList.contains('lyrics-black'));
+    blackLyricsButton.addEventListener('click', () => {
       const enabled = $('npFull').classList.toggle('lyrics-black');
-      $('npLyricsBlack').setAttribute('aria-pressed', String(enabled));
-      $('npLyricsBlack').classList.toggle('active', enabled);
+      syncBlackLyricsButton(enabled);
     });
     $('npFullPlay').addEventListener('click', () => opts.toggle && opts.toggle());
     $('npFullNext').addEventListener('click', () => opts.next && opts.next());
