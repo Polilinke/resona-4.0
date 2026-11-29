@@ -293,15 +293,26 @@
         <div id="npFullTitle" class="np-full-title">Nothing playing</div>
         <div id="npFullArtist" class="np-full-artist"></div>
         <div id="npFullAlbum" class="np-full-album"></div>
-        <div class="np-live-spectrum"><div class="np-live-spectrum-label">LIVE SPECTRUM</div><canvas id="visualizerCanvas" aria-label="Live music spectrum"></canvas><div class="np-live-spectrum-controls"><button id="visualizerBeatSyncBtn" class="btn ghost small" type="button">Enable beat sync</button><span id="visualizerSourceStatus" class="visualizer-source-status">Waiting for audio</span></div></div>
+        <div class="np-live-spectrum">
+          <div class="np-spectrum-heading">
+            <span class="np-live-spectrum-label">LIVE SPECTRUM</span>
+            <span id="visualizerSourceStatus" class="visualizer-source-status">Waiting for audio</span>
+          </div>
+          <div class="np-spectrum-screen"><canvas id="visualizerCanvas" aria-label="Live music spectrum"></canvas></div>
+          <div class="np-spectrum-actions">
+            <button id="visualizerBeatSyncBtn" class="btn ghost small" type="button">Enable beat sync</button>
+          </div>
+        </div>
       </section>
       <section class="np-lyrics-panel">
         <div class="np-lyrics-toolbar">
           <div class="np-lyrics-heading">LYRICS</div>
-          <div class="lyrics-tools">
-            <button id="npLyricOffsetMinus" class="btn ghost small" title="Lyrics earlier">−0.5s</button>
-            <span id="npLyricOffsetValue" class="hint">+0.0s</span>
-            <button id="npLyricOffsetPlus" class="btn ghost small" title="Lyrics later">+0.5s</button>
+          <div class="np-lyrics-controls">
+            <div class="np-lyrics-offset-controls" aria-label="Lyrics timing">
+              <button id="npLyricOffsetMinus" class="btn ghost small" title="Lyrics earlier">−0.5s</button>
+              <span id="npLyricOffsetValue" class="hint">+0.0s</span>
+              <button id="npLyricOffsetPlus" class="btn ghost small" title="Lyrics later">+0.5s</button>
+            </div>
             <button id="npLyricsBlack" class="btn ghost np-lyrics-black" aria-pressed="false" title="Toggle black lyric text">A · Black text</button>
           </div>
         </div>
