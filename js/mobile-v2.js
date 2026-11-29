@@ -28,8 +28,17 @@
   });
   document.querySelectorAll('[data-mobile-theme-choice]').forEach(button => {
     button.addEventListener('click', () => {
-      const settings = Store.saveSettings({ mobileTheme:button.dataset.mobileThemeChoice });
+      const nextTheme = button.dataset.mobileThemeChoice;
+      const settings = Store.saveSettings({ mobileTheme:nextTheme, theme:nextTheme });
       apply(settings);
+      document.documentElement.dataset.theme = nextTheme;
+      document.getElementById('themeToggle')?.setAttribute('aria-pressed', String(nextTheme === 'light'));
+      const themeButton = document.getElementById('themeToggle');
+      if (themeButton) {
+        themeButton.textContent = nextTheme === 'light' ? '☀ Light' : '☾ Dark';
+        themeButton.setAttribute('aria-label', nextTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+        themeButton.title = nextTheme === 'light' ? 'Light mode is active' : 'Dark mode is active';
+      }
     });
   });
   document.getElementById('settingsBtn')?.addEventListener('click', () => syncControls());
