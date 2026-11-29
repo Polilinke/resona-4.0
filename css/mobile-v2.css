@@ -29,7 +29,7 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
     --accent:#7da7c7;
     --accent-rgb:125,167,199;
   }
-  html[data-device-layout="mobile"][data-mobile-ui="v2"][data-mobile-theme="light"] {
+  html[data-device-layout="mobile"][data-mobile-ui="v2"][data-theme="light"] {
     --bg:#f2f3f1;
     --panel:#ffffff;
     --panel-border:#d9dddf;
@@ -1075,3 +1075,137 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
   background:#172b3a!important;color:#fff!important;border-color:#172b3a!important;
 }
 :root[data-theme="light"] #npFull.audioauditor-player #npLyricsBlack.active::before { background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.16); }
+
+
+/* App-wide V2 theme binding.
+   The global toggle writes html[data-theme], so every mobile V2 surface must
+   consume that same state instead of the older, unset data-mobile-theme flag. */
+@media (max-width:760px) {
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] {
+    --mobile-page:var(--bg);
+    --mobile-card:var(--panel);
+    --mobile-line:var(--panel-border);
+    --mobile-ink:var(--text);
+    --mobile-subtle:var(--muted);
+    --mobile-field:var(--surface-1, var(--panel));
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"][data-theme="dark"] {
+    --bg:#101419;
+    --panel:#1b2229;
+    --panel-border:#303b45;
+    --text:#edf1f4;
+    --muted:#9aa6b2;
+    --surface-1:#171e25;
+    --surface-2:#222c35;
+    --field-bg:#151c23;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"][data-theme="light"] {
+    --bg:#f2f3f1;
+    --panel:#ffffff;
+    --panel-border:#d9dddf;
+    --text:#20272d;
+    --muted:#68737c;
+    --surface-1:#ffffff;
+    --surface-2:#e8edef;
+    --field-bg:#ffffff;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] body,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .content,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .view {
+    background:var(--mobile-page)!important;
+    color:var(--mobile-ink)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .topbar,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .sidebar,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] footer.player {
+    background:var(--mobile-card)!important;
+    color:var(--mobile-ink)!important;
+    border-color:var(--mobile-line)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .player {
+    background:var(--mobile-card)!important;
+    border-color:var(--mobile-line)!important;
+    color:var(--mobile-ink)!important;
+    box-shadow:0 6px 18px rgba(0,0,0,.08)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .np-title,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .np-full-title,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .discovery-heading h1,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] h1,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] h2,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] h3,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] h4,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] label {
+    color:var(--mobile-ink)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .np-artist,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .hint,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .track-artist,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .rooms-muted,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .discovery-heading p {
+    color:var(--mobile-subtle)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .track,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .playlist-card,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .feature-card,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .rooms-panel,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .discovery-shell,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .discovery-feature,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .mobile-home-shelf,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .mobile-songs-shelf .track {
+    background:var(--mobile-card)!important;
+    color:var(--mobile-ink)!important;
+    border-color:var(--mobile-line)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] textarea,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] select,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .search-wrap,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .search-filter-bar,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .search-provider-row {
+    background:var(--field-bg)!important;
+    color:var(--mobile-ink)!important;
+    border-color:var(--mobile-line)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] input::placeholder,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] textarea::placeholder {
+    color:var(--mobile-subtle)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .np-full.audioauditor-player,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .np-full.audioauditor-player .np-full-inner {
+    background:var(--mobile-page)!important;
+    color:var(--mobile-ink)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player > .np-full-inner > section,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player .np-full-dock {
+    background:var(--mobile-card)!important;
+    color:var(--mobile-ink)!important;
+    border-color:var(--mobile-line)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player .np-full-title,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player .np-full-artist,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player .np-full-album,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player .np-lyrics,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player .np-lyrics-heading,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player .np-lyric-arrow {
+    color:var(--mobile-ink)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player .np-lyrics .lyric-line {
+    color:var(--mobile-subtle)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] #npFull.audioauditor-player .np-lyrics .lyric-line.active {
+    color:var(--mobile-ink)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .modal-card,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .account-drawer,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .settings-panel,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .customize-panel {
+    background:var(--mobile-card)!important;
+    color:var(--mobile-ink)!important;
+    border-color:var(--mobile-line)!important;
+  }
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .btn.ghost,
+  html[data-device-layout="mobile"][data-mobile-ui="v2"] .nav-btn {
+    color:var(--mobile-ink)!important;
+  }
+}
