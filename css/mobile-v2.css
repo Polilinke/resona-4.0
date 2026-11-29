@@ -248,11 +248,12 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
 }
 
 
-/* Hide the compact global player while the expanded player is open.
-   The expanded view already contains its own transport dock; leaving the
-   fixed footer visible makes it cover the lyrics on small screens. */
+/* Hide the compact global footer whenever the expanded player is open.
+   A body state class avoids fragile :has()/direct-child matching on mobile. */
 @media (max-width:760px) {
-  html[data-device-layout="mobile"] body:has(#npFull:not(.hidden)) > footer.player {
+  body.np-expanded > footer.player {
     display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
   }
 }
