@@ -4731,3 +4731,106 @@ html[data-device-layout="mobile"] .mobile-songs-shelf .track > img {
     background: rgba(2,12,17,.92);
   }
 }
+
+
+/* Resona's complete light palette: shared by desktop, mobile V1 and mobile V2. */
+:root {
+  color-scheme: dark;
+  --bg: #070d15;
+  --panel: rgba(13, 24, 36, .94);
+  --panel-border: rgba(var(--accent-rgb), .24);
+  --text: #e8f3fa;
+  --muted: #91a5b5;
+  --surface-1: #101d2a;
+  --surface-2: #172737;
+  --field-bg: #0c1722;
+  --shadow-ink: 0, 0, 0;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6fa;
+  --panel: rgba(255,255,255,.96);
+  --panel-border: rgba(37, 66, 88, .18);
+  --text: #172b3a;
+  --muted: #607486;
+  --surface-1: #ffffff;
+  --surface-2: #eaf0f5;
+  --field-bg: #ffffff;
+  --shadow-ink: 28, 48, 66;
+}
+[data-theme="light"] body { background: var(--bg); color: var(--text); }
+[data-theme="light"] .hud-grid {
+  background-image: linear-gradient(rgba(35,75,100,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(35,75,100,.045) 1px, transparent 1px);
+}
+[data-theme="light"] .topbar,
+[data-theme="light"] .sidebar,
+[data-theme="light"] .player,
+[data-theme="light"] .track,
+[data-theme="light"] .playlist-card,
+[data-theme="light"] .feature-card,
+[data-theme="light"] .rooms-panel,
+[data-theme="light"] .modal-card,
+[data-theme="light"] .account-drawer,
+[data-theme="light"] .np-full,
+[data-theme="light"] .np-full-dock,
+[data-theme="light"] .np-lyrics-panel {
+  background-color: var(--surface-1);
+  color: var(--text);
+  border-color: var(--panel-border);
+  box-shadow: 0 8px 26px rgba(var(--shadow-ink), .07);
+}
+[data-theme="light"] .np-full { background: rgba(243,246,250,.98); }
+[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+[data-theme="light"] textarea,
+[data-theme="light"] select,
+[data-theme="light"] #searchInput {
+  background: var(--field-bg);
+  color: var(--text);
+  border-color: #c7d3dd;
+}
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder { color: #8193a1; opacity: 1; }
+[data-theme="light"] .btn.ghost,
+[data-theme="light"] .nav-btn { color: var(--text); }
+[data-theme="light"] .nav-btn { color: var(--muted); }
+[data-theme="light"] .nav-btn.active,
+[data-theme="light"] .nav-btn:hover { color: var(--accent); background: rgba(var(--accent-rgb),.10); }
+[data-theme="light"] .btn { border-color: rgba(var(--accent-rgb),.55); }
+[data-theme="light"] .btn.primary { color: #10212b; }
+[data-theme="light"] .content,
+[data-theme="light"] .view { color: var(--text); }
+[data-theme="light"] .track-artist,
+[data-theme="light"] .hint,
+[data-theme="light"] .np-artist,
+[data-theme="light"] .np-full-album { color: var(--muted); }
+[data-theme="light"] .np-full-title,
+[data-theme="light"] .np-full-artist,
+[data-theme="light"] .np-lyrics,
+[data-theme="light"] .np-lyrics-toolbar,
+[data-theme="light"] .np-lyric-arrow { color: var(--text); }
+[data-theme="light"] .np-lyrics-panel,
+[data-theme="light"] .np-full-dock { background: #fff; }
+[data-theme="light"] .np-lyrics .lyric-line { color: #526675; }
+[data-theme="light"] .np-lyrics .lyric-line.active { color: #142a39; }
+[data-theme="light"] .modal { background: rgba(24,42,58,.28); }
+[data-theme="light"] .quota-badge,
+[data-theme="light"] .search-filter-bar,
+[data-theme="light"] .library-subtabs,
+[data-theme="light"] .together-subtabs { color: var(--text); }
+[data-theme="light"] .discovery-feature,
+[data-theme="light"] .discovery-placeholder,
+[data-theme="light"] .continue-next,
+[data-theme="light"] .social-chat-messages,
+[data-theme="light"] .social-chat-pane { background: var(--surface-2); color: var(--text); }
+[data-theme="light"] .np-full .np-artwork-wrap { color: var(--text); }
+[data-theme="light"] .np-spectrum-panel { background: var(--surface-2); }
+[data-theme="light"] .np-full .np-lyrics-offset-controls button { color: var(--text); }
+[data-theme="light"] .np-full .np-lyrics-black,
+[data-theme="light"] .np-full.lyrics-black .np-lyrics-panel { background: #fff; color: #172b3a; }
+[data-theme="light"] .np-full.lyrics-black .np-lyrics,
+[data-theme="light"] .np-full.lyrics-black .np-lyrics .lyric-line,
+[data-theme="light"] .np-full.lyrics-black .np-lyrics .lyric-line.active { color: #172b3a; }
+[data-theme="light"] .account-drawer { background: #fff; }
+[data-theme="light"] .account-detail-row { border-color: #dbe3ea; }
+[data-theme="light"] .device-choice-card { background: #fff; color: #172b3a; }
+[data-theme="light"] .theme-live-preview { color: var(--text); }
