@@ -1003,3 +1003,33 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
     min-width: 0 !important;
   }
 }
+
+
+/* Mobile V2 follows the same explicit app-wide light palette. */
+@media (max-width: 760px) {
+  :root[data-theme="light"] #npFull.audioauditor-player,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-full-inner { color: #172b3a !important; }
+  :root[data-theme="light"] #npFull.audioauditor-player { background: rgba(243,246,250,.98) !important; }
+  :root[data-theme="light"] #npFull.audioauditor-player .np-spectrum-panel,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-lyrics-panel,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-full-dock {
+    background: #fff !important;
+    color: #172b3a !important;
+    border-color: #d5e0e8 !important;
+    box-shadow: 0 8px 24px rgba(28,48,66,.08) !important;
+  }
+  :root[data-theme="light"] #npFull.audioauditor-player .np-full-title,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-full-artist,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-full-album,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-live-spectrum-label,
+  :root[data-theme="light"] #npFull.audioauditor-player .visualizer-source-status,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-lyrics-heading,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-lyrics,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-lyric-arrow { color: #172b3a !important; }
+  :root[data-theme="light"] #npFull.audioauditor-player .np-lyrics .lyric-line { color: #607486 !important; }
+  :root[data-theme="light"] #npFull.audioauditor-player .np-lyrics .lyric-line.active { color: #142a39 !important; }
+  :root[data-theme="light"] #npFull.audioauditor-player .np-full-dock button,
+  :root[data-theme="light"] #npFull.audioauditor-player .np-lyrics-controls button { color: #172b3a !important; }
+  :root[data-theme="light"] .mobile-v2-settings,
+  :root[data-theme="light"] .mobile-v2-choice-group { color: #172b3a; }
+}
