@@ -1033,3 +1033,45 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
   :root[data-theme="light"] .mobile-v2-settings,
   :root[data-theme="light"] .mobile-v2-choice-group { color: #172b3a; }
 }
+
+
+/* Rebuilt lyrics text-mode control: distinct OFF and ON states. */
+#npFull.audioauditor-player #npLyricsBlack {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:46px!important;
+  padding:12px 16px!important;
+  border:1px solid rgba(125,165,190,.32)!important;
+  border-radius:13px!important;
+  background:rgba(90,120,145,.12)!important;
+  color:var(--text)!important;
+  font-size:13px!important;
+  font-weight:750!important;
+  letter-spacing:.02em!important;
+  line-height:1.25!important;
+  white-space:normal!important;
+  box-shadow:none!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+}
+#npFull.audioauditor-player #npLyricsBlack::before {
+  content:"";
+  width:8px;height:8px;flex:0 0 8px;margin-right:10px;border-radius:50%;
+  background:#8193a1;box-shadow:0 0 0 3px rgba(129,147,161,.14);
+}
+#npFull.audioauditor-player #npLyricsBlack.active {
+  background:#f4f7fa!important;
+  color:#101820!important;
+  border-color:#c3d0da!important;
+}
+#npFull.audioauditor-player #npLyricsBlack.active::before {
+  background:#172b3a;box-shadow:0 0 0 3px rgba(23,43,58,.13);
+}
+:root[data-theme="light"] #npFull.audioauditor-player #npLyricsBlack {
+  background:#eaf0f5!important;color:#172b3a!important;border-color:#cbd8e2!important;
+}
+:root[data-theme="light"] #npFull.audioauditor-player #npLyricsBlack.active {
+  background:#172b3a!important;color:#fff!important;border-color:#172b3a!important;
+}
+:root[data-theme="light"] #npFull.audioauditor-player #npLyricsBlack.active::before { background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.16); }
