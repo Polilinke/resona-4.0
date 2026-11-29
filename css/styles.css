@@ -2199,7 +2199,6 @@ body.pointer-active #cursorGlow {opacity:.42!important}
     gap: 5px;
   }
   html[data-device-layout="mobile"] .fresh-bg-control,
-  html[data-device-layout="mobile"] #themeToggle,
   html[data-device-layout="mobile"] #fullscreenBtn,
   html[data-device-layout="mobile"] #customizeBtn { display: none !important; }
   html[data-device-layout="mobile"] .controls-top #accountBtn,
@@ -4834,3 +4833,25 @@ html[data-device-layout="mobile"] .mobile-songs-shelf .track > img {
 [data-theme="light"] .account-detail-row { border-color: #dbe3ea; }
 [data-theme="light"] .device-choice-card { background: #fff; color: #172b3a; }
 [data-theme="light"] .theme-live-preview { color: var(--text); }
+
+
+/* Mobile theme switch: always visible in the top bar. */
+@media (max-width: 760px) {
+  .controls-top #themeToggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 76px !important;
+    min-height: 40px !important;
+    padding: 8px 11px !important;
+    border: 1px solid var(--panel-border) !important;
+    border-radius: 12px !important;
+    background: var(--surface-1, var(--panel)) !important;
+    color: var(--text) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12) !important;
+  }
+  .controls-top #themeToggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
