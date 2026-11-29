@@ -234,6 +234,7 @@ const NowPlaying = (() => {
     view.style.bottom = '0px';
     view.style.height = 'auto';
     view.classList.remove('hidden');
+    document.body.classList.add('np-expanded');
     window.dispatchEvent(new Event('resona:np-open'));
     view.setAttribute('aria-hidden', 'false');
     renderInfo();
@@ -246,6 +247,7 @@ const NowPlaying = (() => {
   function close() {
     const view = $('npFull');
     view.classList.add('hidden');
+    document.body.classList.remove('np-expanded');
     window.dispatchEvent(new Event('resona:np-close'));
     view.setAttribute('aria-hidden', 'true');
     clearInterval(timer);
