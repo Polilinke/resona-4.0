@@ -261,8 +261,6 @@ const NowPlaying = (() => {
     $('npClose').addEventListener('click', close);
     $('npLyricPrev').addEventListener('click', () => moveLyric(-1));
     $('npLyricNext').addEventListener('click', () => moveLyric(1));
-    $('npLyricOffsetMinus').addEventListener('click', () => adjustOffset(-0.5));
-    $('npLyricOffsetPlus').addEventListener('click', () => adjustOffset(0.5));
     $('npLyricsBlack').addEventListener('click', () => {
       const enabled = $('npFull').classList.toggle('lyrics-black');
       $('npLyricsBlack').setAttribute('aria-pressed', String(enabled));
