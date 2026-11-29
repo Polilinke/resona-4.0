@@ -406,3 +406,88 @@ html[data-device-layout="mobile"] .mobile-v2-settings {
     text-align:center!important;
   }
 }
+
+
+/* Final mobile separation: artwork/spectrum, lyrics controls and dock each
+   occupy their own full-width grid row. This prevents Beat Sync from sharing
+   the same grid area as the lyric text-colour control. */
+@media (max-width:760px) {
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-full-inner {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;
+    grid-auto-flow:row!important;
+    align-items:start!important;
+    justify-items:stretch!important;
+    gap:20px!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-artwork-wrap,
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-lyrics-panel,
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-full-dock {
+    grid-column:1 / -1!important;
+    grid-row:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:100%!important;
+    position:relative!important;
+    inset:auto!important;
+    transform:none!important;
+    float:none!important;
+    clear:both!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-artwork-wrap {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    gap:10px!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-live-spectrum {
+    flex:0 0 auto!important;
+    align-self:stretch!important;
+    margin:10px 0 0!important;
+    z-index:1!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-spectrum-actions,
+  html[data-device-layout="mobile"] #npFull.audioauditor-player #visualizerBeatSyncBtn {
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    float:none!important;
+    clear:both!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-lyrics-panel {
+    display:flex!important;
+    flex-direction:column!important;
+    gap:14px!important;
+    margin:0!important;
+    padding:0!important;
+    z-index:2!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player .np-lyrics-toolbar {
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    margin:0!important;
+    width:100%!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:12px!important;
+  }
+  html[data-device-layout="mobile"] #npFull.audioauditor-player #npLyricsBlack {
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    float:none!important;
+    clear:both!important;
+    margin:0!important;
+  }
+}
