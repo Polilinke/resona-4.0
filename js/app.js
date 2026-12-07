@@ -2148,6 +2148,46 @@
     document.body.classList.remove('pointer-active');
   });
 
+  // ---------- Arcana desktop companion bridge ----------
+  let arcanaParentOrigin = "";
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent || !["tauri://localhost", "https://tauri.localhost", "http://tauri.localhost"].includes(event.origin)) return;
+    const message = event.data;
+    if (!message || message.type !== "arcana:command" || typeof message.command !== "string") return;
+    arcanaParentOrigin = event.origin;
+    try {
+      if (message.command === "search") {
+        const query = String(message.query || "").trim();
+        if (query.length < 3 || query.length > 160) return;
+        $("searchSourceSelect").value = "youtube";
+        $("searchSourceSelect").dispatchEvent(new Event("change", { bubbles: true }));
+        $("searchInput").value = query;
+        runSearch(query, true);
+        notifyArcana("resona:status", { message: `Searching for “${query}”…` });
+      } else if (message.command === "toggle") togglePlay();
+      else if (message.command === "next") playNext();
+      else if (message.command === "previous") playPrev();
+      else if (message.command === "library") showView("playlists");
+    } catch (error) { notifyArcana("resona:status", { message: "Resona control failed: " + (error?.message || "unknown error") }); }
+  });
+  function notifyArcana(type, detail = {}) {
+    if (!arcanaParentOrigin) return;
+    window.parent.postMessage({ type, ...detail }, arcanaParentOrigin);
+  }
+  window.addEventListener("resona:track-changed", event => {
+    const track = event.detail && event.detail.track;
+    if (track) notifyArcana("resona:track", { track: { title: track.title, artist: track.artist, thumbnail: track.thumbnail }, playing: true });
+  });
+  window.addEventListener("resona:track-ended", () => notifyArcana("resona:playing", { playing: false }));
+  window.addEventListener("resona:audio-pause", () => notifyArcana("resona:playing", { playing: false }));
+  window.addEventListener("resona:audio-play", () => notifyArcana("resona:playing", { playing: true }));
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.origin === arcanaParentOrigin && event.data?.type === "arcana:hello") {
+      notifyArcana("resona:ready");
+      if (state.currentTrack) notifyArcana("resona:track", { track: { title: state.currentTrack.title, artist: state.currentTrack.artist, thumbnail: state.currentTrack.thumbnail }, playing: true });
+    }
+  });
+
   // ---------- Start ----------
   applySettings();
   saveQueue();
