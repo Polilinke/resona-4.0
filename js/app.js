@@ -2163,14 +2163,19 @@
     if (!message || message.type !== "arcana:command" || typeof message.command !== "string") return;
     arcanaParentOrigin = event.origin;
     try {
-      if (message.command === "search") {
+      if (message.command === "search" || message.command === "play-search") {
+        const shouldPlay = message.command === "play-search";
         const query = String(message.query || "").trim();
         if (query.length < 3 || query.length > 160) return;
         $("searchSourceSelect").value = "youtube";
         $("searchSourceSelect").dispatchEvent(new Event("change", { bubbles: true }));
         $("searchInput").value = query;
-        runSearch(query, true);
-        notifyArcana("resona:status", { message: `Searching for “${query}”…` });
+        await runSearch(query, true);
+        if (shouldPlay) {
+          const first = state.results[0];
+          if (first) { playFromList(state.results, first); notifyArcana("resona:status", { message: `Playing ${first.title}` }); }
+          else notifyArcana("resona:status", { message: `No playable results found for “${query}”.` });
+        } else notifyArcana("resona:status", { message: `Searching for “${query}”…` });
       } else if (message.command === "toggle") togglePlay();
       else if (message.command === "pause") { if (state.audioMode) ResonaAudio.pause(); else if (state.playerReady) state.player.pauseVideo(); setPlayingUI(false); }
       else if (message.command === "play") { if (!state.currentTrack) { notifyArcana("resona:status", { message: "Choose a track first." }); return; } if (state.audioMode) ResonaAudio.play().catch(error => flashStatus(error.message)); else if (state.playerReady) state.player.playVideo(); setPlayingUI(true); }
