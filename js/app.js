@@ -2151,7 +2151,7 @@
 
   // ---------- Arcana desktop companion bridge ----------
   let arcanaParentOrigin = "";
-  window.addEventListener("message", (event) => {
+  window.addEventListener("message", async (event) => {
     if (event.source !== window.parent || !["tauri://localhost", "https://tauri.localhost", "http://tauri.localhost"].includes(event.origin)) return;
     const message = event.data;
     if (message?.type === "arcana:hello") {
