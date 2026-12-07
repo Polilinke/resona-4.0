@@ -1507,6 +1507,7 @@
     $('visualizer').classList.toggle('active', playing);
     $('visualizer').classList.toggle('audio-reactive', !!playing && !!state.audioMode);
     syncMediaSession(playing);
+    if (state.currentTrack) notifyArcana("resona:playing", { playing: !!playing });
   }
 
   function showNowPlaying(track) {
@@ -2153,6 +2154,12 @@
   window.addEventListener("message", (event) => {
     if (event.source !== window.parent || !["tauri://localhost", "https://tauri.localhost", "http://tauri.localhost"].includes(event.origin)) return;
     const message = event.data;
+    if (message?.type === "arcana:hello") {
+      arcanaParentOrigin = event.origin;
+      notifyArcana("resona:ready");
+      if (state.currentTrack) notifyArcana("resona:track", { track: { title: state.currentTrack.title, artist: state.currentTrack.artist, thumbnail: state.currentTrack.thumbnail }, playing: !!state.currentTrack });
+      return;
+    }
     if (!message || message.type !== "arcana:command" || typeof message.command !== "string") return;
     arcanaParentOrigin = event.origin;
     try {
@@ -2165,6 +2172,8 @@
         runSearch(query, true);
         notifyArcana("resona:status", { message: `Searching for “${query}”…` });
       } else if (message.command === "toggle") togglePlay();
+      else if (message.command === "pause") { if (state.audioMode) ResonaAudio.pause(); else if (state.playerReady) state.player.pauseVideo(); setPlayingUI(false); }
+      else if (message.command === "play") { if (!state.currentTrack) { notifyArcana("resona:status", { message: "Choose a track first." }); return; } if (state.audioMode) ResonaAudio.play().catch(error => flashStatus(error.message)); else if (state.playerReady) state.player.playVideo(); setPlayingUI(true); }
       else if (message.command === "next") playNext();
       else if (message.command === "previous") playPrev();
       else if (message.command === "library") showView("playlists");
