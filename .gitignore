@@ -3,3 +3,12 @@
 !.env.example
 node_modules/
 dist/
+
+# Android / Gradle build output
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.externalNativeBuild/
+.cxx/
