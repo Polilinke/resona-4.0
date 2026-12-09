@@ -8,7 +8,7 @@ import androidx.media3.exoplayer.audio.DefaultAudioSink
 import com.resona.nativeapp.audio.NativeEqAudioProcessor
 
 /** Installs the LastWave DSP processor into Media3's decoded PCM output path. */
-@UnstableApi
+@OptIn(UnstableApi::class)
 class ResonaRenderersFactory(context: Context) : DefaultRenderersFactory(context) {
     override fun buildAudioSink(
         context: Context,
