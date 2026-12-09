@@ -8,6 +8,8 @@ This is the native Android application track for Resona. It is separate from the
 - AndroidX Media3 / ExoPlayer playback host.
 - MediaSessionService for Android media-session integration, notifications, lock-screen controls, Bluetooth controls and audio focus.
 - Provider-independent boundary: providers supply authorised playable MediaItems; the player service does not know how a provider resolves a track.
+- LastWave's native parametric EQ DSP has been ported into `app/src/main/cpp/` with a JNI/Kotlin adapter. It supports up to 20 biquad filters, preamp, mono/stereo float processing and 16/24/32-bit PCM processing in the underlying DSP.
+- LastWave's 15-band ISO-frequency preset model and built-in listening presets have been adapted into `audio/EqualizerPresets.kt`.
 
 ## YouTube playback policy
 
@@ -21,11 +23,11 @@ Resona's current YouTube integration uses the YouTube Data API for discovery and
 4. Port provider-independent queue, playback state, persistence and lyrics models.
 5. Add audio effects, crossfade, sleep timer and native background behaviour where the source permits it.
 6. Add library/account/social sync against the existing Resona backend.
-7. Bring over compatible LastWave components only with their original notices and dependency licences.
+7. Continue porting compatible LastWave components with their original notices and dependency licences; the parametric EQ DSP and preset model are the first completed source ports.
 
 ## Build
 
-Open this directory in Android Studio and sync the Gradle project. A Gradle wrapper is not checked in yet; Android Studio can generate one. Build and device verification are still required before release.
+Open this directory in Android Studio and sync the Gradle project. A Gradle wrapper is not checked in yet; Android Studio can generate one. Build and device verification are still required before release. The EQ engine is currently a native DSP module with a Kotlin API; it is not yet inserted into the Media3 output pipeline, so it does not currently alter playback.
 
 ## Licensing
 
