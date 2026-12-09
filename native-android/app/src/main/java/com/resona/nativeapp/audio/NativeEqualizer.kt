@@ -19,7 +19,8 @@ class NativeEqualizer {
         const val HIGH_PASS = 4
 
         val DEFAULT_FREQUENCIES_HZ = floatArrayOf(
-            32f, 64f, 125f, 250f, 500f, 1000f, 2000f, 4000f, 8000f, 16000f
+            25f, 40f, 63f, 100f, 160f, 250f, 400f, 630f, 1000f, 1600f,
+            2500f, 4000f, 6300f, 10000f, 16000f
         )
     }
 
