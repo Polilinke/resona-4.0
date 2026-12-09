@@ -12,6 +12,9 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.4.0-native-preview"
+        externalNativeBuild {
+            cmake { cppFlags += "-std=c++17" }
+        }
     }
     buildFeatures { compose = true }
     externalNativeBuild {
@@ -22,9 +25,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    externalNativeBuild {
-        cmake { cppFlags += "-std=c++17" }
-    }
 }
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
