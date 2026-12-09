@@ -1,5 +1,6 @@
 package com.resona.nativeapp.audio
 
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.BaseAudioProcessor
@@ -11,6 +12,7 @@ import java.nio.ByteOrder
  * The processor deliberately leaves compressed/unsupported and multichannel
  * formats untouched rather than downmixing them silently.
  */
+@OptIn(UnstableApi::class)
 class NativeEqAudioProcessor private constructor() : BaseAudioProcessor() {
     private val engine = NativeEqualizer()
     private var enabled = false
