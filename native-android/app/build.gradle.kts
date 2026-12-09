@@ -12,8 +12,14 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.4.0-native-preview"
+        externalNativeBuild {
+            cmake { cppFlags += "-std=c++17" }
+        }
     }
     buildFeatures { compose = true }
+    externalNativeBuild {
+        cmake { path = file("src/main/cpp/CMakeLists.txt") }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
