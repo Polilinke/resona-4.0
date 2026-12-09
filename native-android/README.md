@@ -10,6 +10,7 @@ This is the native Android application track for Resona. It is separate from the
 - Provider-independent boundary: providers supply authorised playable MediaItems; the player service does not know how a provider resolves a track.
 - LastWave's native parametric EQ DSP has been ported into `app/src/main/cpp/` with a JNI/Kotlin adapter. It supports up to 20 biquad filters, preamp, mono/stereo float processing and 16/24/32-bit PCM processing in the underlying DSP.
 - LastWave's 15-band ISO-frequency preset model and built-in listening presets have been adapted into `audio/EqualizerPresets.kt`.
+- The EQ is now installed into the native Media3 decoded-PCM output path through a custom AudioProcessor; YouTube's official embedded WebView player remains separate and is not affected by this native EQ.
 
 ## YouTube playback policy
 
@@ -27,7 +28,7 @@ Resona's current YouTube integration uses the YouTube Data API for discovery and
 
 ## Build
 
-Open this directory in Android Studio and sync the Gradle project. A Gradle wrapper is not checked in yet; Android Studio can generate one. Build and device verification are still required before release. The EQ engine is currently a native DSP module with a Kotlin API; it is not yet inserted into the Media3 output pipeline, so it does not currently alter playback.
+Open this directory in Android Studio and sync the Gradle project. A Gradle wrapper is not checked in yet; Android Studio can generate one. Build and device verification are still required before release. The EQ is connected to the Media3 native playback pipeline for supported decoded PCM streams. It does not affect the separate official YouTube embedded-player path.
 
 ## Licensing
 
