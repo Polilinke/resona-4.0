@@ -4889,3 +4889,25 @@ html[data-device-layout="mobile"] .mobile-songs-shelf .track > img {
   html[data-device-layout="mobile"] .topbar #accountBtn { order:2!important; }
   html[data-device-layout="mobile"] .topbar #themeToggle { order:3!important; }
 }
+
+
+/* Arcana iframe mode: a focused, properly styled Resona search/player */
+html.arcana-embed,html.arcana-embed body{width:100%;height:100%;min-height:100%;overflow:hidden;background:#080e17!important}
+html.arcana-embed body{display:block;color:#e8edf7}
+html.arcana-embed .topbar,html.arcana-embed .sidebar,html.arcana-embed .player,html.arcana-embed .controls-top,html.arcana-embed .brand{display:none!important}
+html.arcana-embed .layout{display:block!important;width:100%;height:100%;min-height:0;grid-template-columns:minmax(0,1fr)!important}
+html.arcana-embed .content{width:100%;height:100%;min-height:0;padding:22px 24px 26px;overflow:auto;background:radial-gradient(ellipse at 12% 0%,rgba(104,91,190,.16),transparent 42%),#080e17}
+html.arcana-embed #view-home{display:none!important}
+html.arcana-embed #view-search{display:block!important;max-width:1000px;margin:0 auto}
+html.arcana-embed .search-wrap{display:flex;gap:12px;align-items:center;margin:0 0 14px}
+html.arcana-embed #searchInput{height:50px;padding:0 17px;border:1px solid rgba(166,153,255,.26);border-radius:14px;background:#111a2a;color:#f5f6fb;font-size:14px}
+html.arcana-embed .quota-badge{font-size:11px}
+html.arcana-embed .search-provider-row{margin-bottom:10px}
+html.arcana-embed .search-filter-bar{margin-bottom:12px}
+html.arcana-embed #searchStatus{min-height:18px}
+html.arcana-embed #results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.arcana-embed .track{grid-template-columns:88px minmax(0,1fr);padding:10px;background:#111a2a;border:1px solid rgba(255,255,255,.09);border-radius:13px}
+html.arcana-embed .track img{width:88px;height:58px}
+html.arcana-embed .track-actions{grid-column:2;justify-content:flex-start}
+html.arcana-embed #ytHolder{position:fixed!important;left:-10000px!important;top:0!important;right:auto!important;bottom:auto!important;width:200px!important;height:113px!important;opacity:0!important;pointer-events:none!important;z-index:-1!important}
+@media(max-width:700px){html.arcana-embed .content{padding:14px}html.arcana-embed #results{grid-template-columns:1fr}html.arcana-embed .search-wrap{flex-wrap:wrap}}
