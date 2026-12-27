@@ -367,6 +367,7 @@
         saveQueue();
         renderQueue();
         flashStatus('Radio added ' + fresh.length + ' fresh tracks.');
+        if (state.currentIndex + 1 >= state.queue.length - fresh.length) playQueueIndex(state.currentIndex + 1);
       } else if (state.queue.length <= state.currentIndex + 1) {
         state.radioActive = false;
         flashStatus('Radio has run out of new matches. Try another seed track.');
@@ -1430,10 +1431,7 @@
       playQueueIndex(state.currentIndex + 1);
       if (state.radioActive && state.queue.length - state.currentIndex <= 4) void extendRadioQueue();
     } else if (state.radioActive) {
-      void extendRadioQueue().then(() => {
-        if (state.radioActive && state.currentIndex + 1 < state.queue.length) playQueueIndex(state.currentIndex + 1);
-        else if (state.audioMode) { ResonaAudio.pause(); setPlayingUI(false); }
-      });
+      void extendRadioQueue();
     } else if (state.audioMode) { ResonaAudio.pause(); setPlayingUI(false); }
     else setPlayingUI(false);
   }
