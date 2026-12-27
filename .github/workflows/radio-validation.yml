@@ -1,0 +1,23 @@
+name: Resona radio validation
+
+on:
+  push:
+    branches:
+      - feature/resona-personal-radio-library
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/app.js
+          node --check js/audius.js
+          node --check js/radio.js
