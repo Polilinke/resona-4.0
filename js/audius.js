@@ -33,6 +33,7 @@
   function normalizeTrack(track) {
     const artwork = track.artwork || {};
     const artist = track.user || {};
+    const downloadAllowed = !!track.is_downloadable && !track.is_stream_gated && !track.download_conditions;
     return {
       id: 'audius-' + String(track.id),
       audiusId: String(track.id),
@@ -43,9 +44,9 @@
       duration: Number(track.duration) || 0,
       permalink: track.permalink ? 'https://audius.co' + track.permalink : '',
       genre: track.genre || '',
-      isDownloadable: !!track.is_downloadable && !track.is_stream_gated && !track.download_conditions,
+      isDownloadable: downloadAllowed,
       isStreamGated: !!track.is_stream_gated,
-      downloadUrl: track.is_downloadable && !track.is_stream_gated && !track.download_conditions
+      downloadUrl: downloadAllowed
         ? activeBase + '/tracks/' + encodeURIComponent(String(track.id)) + '/download?app_name=' + encodeURIComponent(APP_NAME)
         : ''
     };
