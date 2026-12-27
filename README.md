@@ -40,3 +40,12 @@ The Electron shell remains available. The hosted browser edition uses the same-o
 - Password reset, account deletion, profile pictures, Google sign-in, and Electron account sign-in are not yet implemented.
 - JARVIS integration is not enabled. Any future assistant API must be server-side, authenticated and rate-limited; never expose a Gemini key or a user's local JARVIS service to the public browser.
 - Google controls the authoritative YouTube API quota. The server-side endpoint uses a small best-effort cache, but that does not change Google's quota rules.
+
+
+## Personalised radio and offline availability
+
+Resona's radio uses local listening history, saved tracks and recent discovery results to rank Audius candidates. It starts with Audius' related-track endpoint, falls back to artist searches and trending metadata, and extends the queue as playback reaches its end. Candidate metadata is cached locally for six hours to reduce repeated requests.
+
+Audius tracks expose a download action only when the creator has enabled public downloads and the track is not marked as gated. The download is handled by Audius' own download endpoint. Resona does not extract or download YouTube audio.
+
+The Audius API is free to use within its published rate limits; caching reduces repeated calls but does not bypass provider limits. Provider availability and download permissions remain controlled by Audius and the individual creator.
