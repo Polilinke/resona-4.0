@@ -16,7 +16,9 @@
     searchTimer: null,
     lastQuery: '',
     searchSource: 'youtube',
-    searchRequestId: 0
+    searchRequestId: 0,
+    radioActive: false,
+    radioLoading: false
   };
 
   // ---------- Settings, theme, accent, glass, album background ----------
@@ -350,6 +352,61 @@
     flashStatus('Your discoveries have been remixed.');
   }
   $('remixBtn')?.addEventListener('click', remixDiscoveries);
+
+  async function extendRadioQueue() {
+    if (!state.radioActive || state.radioLoading) return;
+    state.radioLoading = true;
+    try {
+      const seed = state.currentTrack || Store.getHistory()[0] || null;
+      if (!seed) { state.radioActive = false; return; }
+      const found = await ResonaRadio.discover(seed, Store.getHistory(), Store.getLibrary(), getDiscoveryPool());
+      const existing = new Set(state.queue.map(track => track.id));
+      const fresh = found.filter(track => !existing.has(track.id));
+      if (fresh.length) {
+        state.queue = state.queue.concat(fresh);
+        saveQueue();
+        renderQueue();
+        flashStatus('Radio added ' + fresh.length + ' fresh tracks.');
+      } else if (state.queue.length <= state.currentIndex + 1) {
+        state.radioActive = false;
+        flashStatus('Radio has run out of new matches. Try another seed track.');
+      }
+    } catch (error) {
+      flashStatus('Radio could not find more tracks: ' + error.message);
+    } finally {
+      state.radioLoading = false;
+    }
+  }
+
+  async function startRadio() {
+    const history = Store.getHistory();
+    const seed = state.currentTrack || history[0] || null;
+    if (!seed) { flashStatus('Play or search for a track first to start a personalised radio.'); return; }
+    state.radioActive = true;
+    state.radioLoading = true;
+    flashStatus('Building your radio from your listening history…');
+    try {
+      const found = await ResonaRadio.discover(seed, history, Store.getLibrary(), getDiscoveryPool());
+      if (!found.length) {
+        state.radioActive = false;
+        flashStatus('Not enough matching tracks yet. Save or play a few more songs.');
+        return;
+      }
+      state.queue = found;
+      state.currentIndex = -1;
+      if (!state.currentTrack) state.queue.unshift(seed);
+      saveQueue();
+      renderQueue();
+      playNext();
+      flashStatus('Your personalised radio is on. New tracks will be added as the queue runs low.');
+    } catch (error) {
+      state.radioActive = false;
+      flashStatus('Could not start radio: ' + error.message);
+    } finally {
+      state.radioLoading = false;
+    }
+  }
+  $('radioBtn')?.addEventListener('click', () => void startRadio());
 
   // ---------- Search (Enter only, cached, quota-aware) ----------
   const officialOnlyToggle = $('officialOnlyToggle');
@@ -1357,6 +1414,7 @@
     if (sleepEvent.defaultPrevented) { setPlayingUI(false); return; }
     const endedIndex = state.currentIndex;
     if (endedIndex + 1 >= state.queue.length) {
+      if (state.radioActive) { playNext(); return; }
       setPlayingUI(false);
       return;
     }
@@ -1368,8 +1426,15 @@
 
   function playNext() {
     SupportMessage.cancel();
-    if (state.currentIndex + 1 < state.queue.length) playQueueIndex(state.currentIndex + 1);
-    else if (state.audioMode) { ResonaAudio.pause(); setPlayingUI(false); }
+    if (state.currentIndex + 1 < state.queue.length) {
+      playQueueIndex(state.currentIndex + 1);
+      if (state.radioActive && state.queue.length - state.currentIndex <= 4) void extendRadioQueue();
+    } else if (state.radioActive) {
+      void extendRadioQueue().then(() => {
+        if (state.radioActive && state.currentIndex + 1 < state.queue.length) playQueueIndex(state.currentIndex + 1);
+        else if (state.audioMode) { ResonaAudio.pause(); setPlayingUI(false); }
+      });
+    } else if (state.audioMode) { ResonaAudio.pause(); setPlayingUI(false); }
     else setPlayingUI(false);
   }
 
