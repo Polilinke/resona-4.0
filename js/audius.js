@@ -43,7 +43,11 @@
       duration: Number(track.duration) || 0,
       permalink: track.permalink ? 'https://audius.co' + track.permalink : '',
       genre: track.genre || '',
-      isDownloadable: !!track.is_downloadable
+      isDownloadable: !!track.is_downloadable && !track.is_stream_gated && !track.download_conditions,
+      isStreamGated: !!track.is_stream_gated,
+      downloadUrl: track.is_downloadable && !track.is_stream_gated && !track.download_conditions
+        ? activeBase + '/tracks/' + encodeURIComponent(String(track.id)) + '/download?app_name=' + encodeURIComponent(APP_NAME)
+        : ''
     };
   }
 
@@ -59,6 +63,13 @@
     return tracks.map(normalizeTrack);
   }
 
+  async function getRelated(trackId, limit = 30) {
+    if (!trackId) throw new Error('This Audius track is missing its track ID.');
+    const params = new URLSearchParams({ limit: String(Math.max(1, Math.min(50, limit))) });
+    const tracks = await request('/tracks/' + encodeURIComponent(trackId) + '/related?' + params.toString());
+    return tracks.map(normalizeTrack);
+  }
+
   function getStreamUrl(trackId) {
     if (!trackId) throw new Error('This Audius track is missing its track ID.');
     const url = new URL(activeBase + '/tracks/' + encodeURIComponent(trackId) + '/stream');
@@ -66,5 +77,5 @@
     return url.toString();
   }
 
-  window.AudiusAPI = { search, getTrending, getStreamUrl };
+  window.AudiusAPI = { search, getTrending, getRelated, getStreamUrl };
 })();
