@@ -370,6 +370,8 @@
         if (state.currentIndex + 1 >= state.queue.length - fresh.length) playQueueIndex(state.currentIndex + 1);
       } else if (state.queue.length <= state.currentIndex + 1) {
         state.radioActive = false;
+        const label = $('radioBtn')?.querySelector('strong');
+        if (label) label.textContent = 'Start radio';
         flashStatus('Radio has run out of new matches. Try another seed track.');
       }
     } catch (error) {
@@ -380,16 +382,27 @@
   }
 
   async function startRadio() {
+    if (state.radioActive) {
+      state.radioActive = false;
+      const label = $('radioBtn')?.querySelector('strong');
+      if (label) label.textContent = 'Start radio';
+      flashStatus('Personalised radio stopped. Your current queue is still available.');
+      return;
+    }
     const history = Store.getHistory();
     const seed = state.currentTrack || history[0] || null;
     if (!seed) { flashStatus('Play or search for a track first to start a personalised radio.'); return; }
     state.radioActive = true;
+    const label = $('radioBtn')?.querySelector('strong');
+    if (label) label.textContent = 'Stop radio';
     state.radioLoading = true;
     flashStatus('Building your radio from your listening history…');
     try {
       const found = await ResonaRadio.discover(seed, history, Store.getLibrary(), getDiscoveryPool());
       if (!found.length) {
         state.radioActive = false;
+        const label = $('radioBtn')?.querySelector('strong');
+        if (label) label.textContent = 'Start radio';
         flashStatus('Not enough matching tracks yet. Save or play a few more songs.');
         return;
       }
@@ -402,6 +415,8 @@
       flashStatus('Your personalised radio is on. New tracks will be added as the queue runs low.');
     } catch (error) {
       state.radioActive = false;
+      const label = $('radioBtn')?.querySelector('strong');
+      if (label) label.textContent = 'Start radio';
       flashStatus('Could not start radio: ' + error.message);
     } finally {
       state.radioLoading = false;
