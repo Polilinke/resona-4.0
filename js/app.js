@@ -700,6 +700,14 @@
     }, 'track-more-item');
     playlistButton.setAttribute('role', 'menuitem');
     moreMenu.append(addQueueButton, playlistButton);
+    if (track.source === 'audius' && track.isDownloadable && track.downloadUrl) {
+      const downloadButton = button('Download (creator enabled)', () => {
+        window.open(track.downloadUrl, '_blank', 'noopener,noreferrer');
+        closeMenu();
+      }, 'track-more-item');
+      downloadButton.setAttribute('role', 'menuitem');
+      moreMenu.append(downloadButton);
+    }
     if (window.ResonaRooms?.isActive()) {
       const suggestButton = button('Suggest to room', () => {
         closeMenu();
