@@ -61,6 +61,10 @@
       if (clean && !artists.some(x => x.toLowerCase() === clean.toLowerCase())) artists.push(clean);
     };
     addArtist(seed?.artist);
+    const seedId = seed?.audiusId || String(seed?.id || '').replace(/^audius-/, '');
+    if (seedId) {
+      try { pool.push(...await AudiusAPI.getRelated(seedId, 40)); } catch (_) {}
+    }
     for (const track of (saved || []).slice(0, 12)) addArtist(track.artist);
     for (const track of (history || []).slice(0, 16)) addArtist(track.artist);
     for (const entry of (searchMemory || []).slice(0, 5)) for (const track of (entry.tracks || []).slice(0, 3)) addArtist(track.artist);
